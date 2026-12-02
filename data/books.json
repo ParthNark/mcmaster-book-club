@@ -4,6 +4,19 @@
   "books": [
     {
       "status": "current",
+      "isbn": "9780375842207",
+      "title": "The Book Thief",
+      "author": "Markus Zusak",
+      "month": "December Read",
+      "tags": [
+        "Historical Fiction"
+      ],
+      "meeting_time": "Mon, Dec 21, 2026 — 6:00 PM",
+      "meeting_location": "Online on Zoom",
+      "meeting_notes": "Content warning: this book contains heavy and sensitive themes, including war, death, grief, antisemitism and the Holocaust."
+    },
+    {
+      "status": "past",
       "isbn": "9780525556572",
       "title": "Everything Is Tuberculosis",
       "author": "John Green",

@@ -59,6 +59,26 @@
       "description": "Our November non-fiction read by John Green. Come share your thoughts!",
       "instagram_url": "https://www.instagram.com/p/DfMyix-FFaQ/",
       "rsvp_url": ""
+    },
+    {
+      "title": "Bring Your Own Book",
+      "type": "social",
+      "date": "2026-12-09",
+      "time": "5:00–8:00 PM",
+      "location": "Blue Lounge (The Hub)",
+      "description": "Bring a book or study material and make a collage bookmark. A cozy night of reading or studying, with bookmarks and snacks!",
+      "instagram_url": "https://www.instagram.com/p/DgaOCXaCGU3/",
+      "rsvp_url": ""
+    },
+    {
+      "title": "Book Discussion: The Book Thief",
+      "type": "discussion",
+      "date": "2026-12-21",
+      "time": "6:00 PM",
+      "location": "Online on Zoom",
+      "description": "Our December read by Markus Zusak, and our last book discussion of the year. This one is online!",
+      "instagram_url": "https://www.instagram.com/p/DgZPQG2uvzA/",
+      "rsvp_url": ""
     }
   ]
 }
