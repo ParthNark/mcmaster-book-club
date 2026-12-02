@@ -34,32 +34,31 @@
     return /discussion/i.test(ev.title) ? 'Next discussion' : 'Next event';
   }
 
-  // ── Book light: the homepage is one screen, so trying to scroll past it
-  //    switches on the clip-on light over the shelf (pointing people to the nav)
+  // ── Book light: scrolling either way on the homepage flashes the clip-on
+  //    light over the shelf (pointing people to the nav). Clicking the light
+  //    to keep it on is in js/lamp.js.
   var shelfNav = document.getElementById('shelf-nav');
   var hint = document.getElementById('book-light-hint');
   var lightTimer = null;
 
-  function atBottom() {
-    return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  }
-
   function lightUp() {
-    if (!shelfNav) return;
+    if (!shelfNav || shelfNav.classList.contains('is-pinned')) return;  // already on by click
     if (hint && !hint.textContent) hint.textContent = 'Pick a book from the shelf to keep reading';
     shelfNav.classList.add('is-lit');
     clearTimeout(lightTimer);
-    lightTimer = setTimeout(function () { shelfNav.classList.remove('is-lit'); }, 1800);
+    lightTimer = setTimeout(function () {
+      if (!shelfNav.classList.contains('is-pinned')) shelfNav.classList.remove('is-lit');
+    }, 1800);
   }
 
   window.addEventListener('wheel', function (e) {
-    if (e.deltaY > 0 && atBottom()) lightUp();
+    if (e.deltaY !== 0 && !e.ctrlKey) lightUp();  // ctrl + wheel is zoom
   }, { passive: true });
 
   var touchY = null;
   window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
   window.addEventListener('touchmove', function (e) {
-    if (touchY !== null && touchY - e.touches[0].clientY > 24 && atBottom()) {
+    if (touchY !== null && Math.abs(touchY - e.touches[0].clientY) > 24) {
       lightUp();
       touchY = null;
     }
@@ -67,7 +66,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (/INPUT|TEXTAREA|SELECT|BUTTON/.test(e.target.tagName)) return;
-    if (['ArrowDown', 'PageDown', 'End', ' '].indexOf(e.key) !== -1 && atBottom()) lightUp();
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].indexOf(e.key) !== -1) lightUp();
   });
 
   // ── Kicker: "Now reading · November 2026" ──────────────

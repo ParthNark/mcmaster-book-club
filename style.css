@@ -4699,7 +4699,7 @@ html.lamp-on .home-page main > .section .newsletter-input {
 }
 
 /* --------------------------------------------------------------------------
-   Clip-on book light over the shelf (lights up when someone tries to scroll)
+   Clip-on book light over the shelf (flashes on scroll, stays on when clicked)
    -------------------------------------------------------------------------- */
 .shelf-nav {
   position: relative;
@@ -6040,3 +6040,26 @@ html.lamp-on .return-slip .join-btn--outline:hover { background: #2a1a1f; color:
   .pe-title-shot { padding: 5px 5px 6px; }
   .pe-title-shot figcaption { font-size: 0.85rem; }
 }
+
+/* Book light switch: an invisible button over the lamp head (js/lamp.js) */
+.book-light-switch {
+  position: absolute;
+  left: 55%;
+  top: -2px;
+  z-index: 3;
+  width: 60px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.book-light-switch:focus-visible { outline: 3px solid #c99a2e; outline-offset: 1px; }
+
+/* left on by a click: just the light, without the scroll hint */
+.shelf-nav.is-pinned .book-light-hint { opacity: 0; }
+/* softer than the flash, so the spine titles stay readable while it's left on */
+.shelf-nav.is-pinned .book-light-beam { opacity: 0.45; }
